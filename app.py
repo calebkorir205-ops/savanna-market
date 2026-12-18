@@ -77,8 +77,21 @@ def paid(oid):  # Paystack sends the customer back here after paying
     return redirect(f"/?paid={oid}")
 
 
+def payments_enabled():
+    required = ("PAYSTACK_SECRET_KEY", "DB_HOST", "DB_USER", "DB_PASS", "DB_NAME", "PUBLIC_URL")
+    enabled = E.get("PAYMENTS_ENABLED", "").strip().lower() in {"1", "true", "yes"}
+    return enabled and all(E.get(key, "").strip() for key in required)
+
+
+@app.get("/api/config")
+def store_config():
+    return jsonify(payments_enabled=payments_enabled())
+
+
 @app.post("/api/checkout")
 def checkout():
+    if not payments_enabled():
+        return jsonify(error="Online checkout is not enabled yet."), 503
     d = request.get_json(force=True)
     try:
         email = (d.get("email") or "").strip()

@@ -1,4 +1,4 @@
-# Savanna Market (USD): card checkout with Paystack
+# Savanna Market (USD): Flask storefront with optional Paystack checkout
 
 Flask serves the store (`static/index.html`) and payment API from one address. All existing prices and charges are in US dollars.
 
@@ -16,6 +16,12 @@ Flask serves the store (`static/index.html`) and payment API from one address. A
 
 ## Going live
 Complete Paystack's business verification, switch `PAYSTACK_SECRET_KEY` to the live key, update the webhook URL, and run behind HTTPS. For production, run the Flask app with Gunicorn behind nginx, for example `gunicorn -b 127.0.0.1:5000 app:app`. Test with the cheapest order first.
+
+## Deploy on Railway
+1. Create a Railway project from the public `nauttygamer-design/savanna-market` GitHub repository. The `Procfile` starts the Flask app with Gunicorn.
+2. Add the MySQL connection variables (`DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`) in Railway's service variables. Keep credentials out of GitHub.
+3. Leave `PAYMENTS_ENABLED=0` while launching the catalog. Browsing works without Paystack; checkout remains disabled.
+4. When ready to accept orders, add `PAYSTACK_SECRET_KEY` and `PUBLIC_URL` as Railway variables, then set `PAYMENTS_ENABLED=1`. Checkout stays disabled until all required values are present.
 
 ## How it works
 - The browser sends only product ids, material, quantity and delivery zone. The server works out the price from its own table, so totals cannot be tampered with.

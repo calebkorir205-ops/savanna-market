@@ -1,4 +1,6 @@
+import os
 import unittest
+from unittest.mock import patch
 
 import app as store
 
@@ -72,6 +74,32 @@ class ChatBotTests(unittest.TestCase):
         response.close()
         self.assertIn("Catalog products are not included in the current sofa checkout.", page)
         self.assertIn("if(catalogCart.length)return", page)
+
+    def test_checkout_is_disabled_until_payment_and_database_are_configured(self):
+        with patch.dict(os.environ, {"PAYMENTS_ENABLED": "1"}, clear=True):
+            with store.app.test_client() as client:
+                config = client.get("/api/config")
+                checkout = client.post("/api/checkout", json={})
+
+        self.assertFalse(config.get_json()["payments_enabled"])
+        self.assertEqual(checkout.status_code, 503)
+        self.assertEqual(checkout.get_json()["error"], "Online checkout is not enabled yet.")
+
+    def test_checkout_config_enables_only_when_required_variables_are_present(self):
+        settings = {
+            "PAYMENTS_ENABLED": "1",
+            "PAYSTACK_SECRET_KEY": "test-key",
+            "DB_HOST": "db.example",
+            "DB_USER": "shop",
+            "DB_PASS": "secret",
+            "DB_NAME": "shop",
+            "PUBLIC_URL": "https://shop.example",
+        }
+        with patch.dict(os.environ, settings, clear=True):
+            with store.app.test_client() as client:
+                response = client.get("/api/config")
+
+        self.assertTrue(response.get_json()["payments_enabled"])
 
 
 if __name__ == "__main__":

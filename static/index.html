@@ -103,7 +103,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:24px}
   <span class="product-tag">SHOP SAVANNA MARKET</span>
   <h1>Good finds for your home and everyday life.</h1>
   <p>Explore furniture, phones, appliances and accessories. Browse product details, pricing and delivery information.</p>
-  <div class="perks"><span class="tag">Warranty details by product</span><span class="tag">US nationwide delivery</span><span class="tag">Secure card checkout</span></div>
+  <div class="perks"><span class="tag">Warranty details by product</span><span class="tag">US nationwide delivery</span><span class="tag" id="checkoutStatus">Checkout setup in progress</span></div>
   <a class="btn" href="#catalog" style="display:inline-block;text-decoration:none">Shop products</a>
 </div></div>
 
@@ -140,7 +140,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:24px}
     </div>
   </section>
 </main>
-<footer>Savanna Market · Shop furniture, phones, appliances and accessories. Online checkout is currently available for furniture.</footer>
+<footer>Savanna Market · Shop furniture, phones, appliances and accessories. <span id="checkoutFooter">Online checkout is being configured; browsing is available.</span></footer>
 
 <div class="contact-actions">
   <button class="chatfab" id="chatFab" aria-label="Chat with our assistant">💬 Chat with us</button>
@@ -197,7 +197,7 @@ const CATEGORY_PRODUCTS=[
  {id:"screen-protector",category:"accessories",name:"Screen protector",icon:"📱",description:"Contact us to confirm compatible phone models and pricing."}
 ];
 const $=s=>document.querySelector(s),usd=n=>"$"+Math.round(n).toLocaleString("en-US");
-let activeCategory="phones",browseFilters={},cart=[],catalogCart=[],zone=0,deposit=false,cur=null,pm="card",email="",cname="",addr="";
+let activeCategory="phones",browseFilters={},cart=[],catalogCart=[],zone=0,deposit=false,cur=null,pm="card",email="",cname="",addr="",paymentsEnabled=false;
 
 function sofa(style,col,flip){
  const sh=(c,o)=>`<rect ${c} fill="#000" opacity="${o}"/>`;
@@ -353,6 +353,7 @@ function cartUI(){
  <div class="sum"><div><span>Subtotal</span><span>${usd(sub)}</span></div><div><span>Delivery</span><span>${usd(fee)}</span></div><div><b>Total</b><b>${usd(tot)}</b></div>
  <div class="price" style="font-size:18px"><span>Due today</span><span>${usd(due)}</span></div>${due<tot?`<div class="mute"><span>Balance on delivery</span><span>${usd(tot-due)}</span></div>`:""}</div>
  <input id="nm" class="fld" placeholder="Full name" value="${cname}"><input id="em" class="fld" type="email" placeholder="Email for your receipt" value="${email}"><input id="ad" class="fld" placeholder="Delivery address (street, city, state, ZIP)" value="${addr}"><div class="opt"><b>Payment method</b><div class="chips">${[["card","Pay by card"],["cod","Pay on delivery"]].map(([k,l])=>`<button class="chip ${pm==k?"on":""}" data-pm="${k}">${l}</button>`).join("")}</div></div>${cod?`<div class="note">Pay on delivery: a $25 commitment fee by card confirms your order. You pay the rest when the sofa arrives.</div>`:""}<button class="btn" style="width:100%;margin-top:10px" id="pay" data-due="${due}">Pay ${usd(due)} securely</button><div class="mute" style="text-align:center;margin-top:6px">Secure card checkout. All prices in US dollars.</div><div id="done"></div>`:catalogNotice;
+ if(cart.length&&!paymentsEnabled)$("#cartFoot").innerHTML=`${catalogNotice}<div class="note">Online checkout is being set up. You can contact us on WhatsApp to place an order.</div>`;
 }
 $("#lines").onclick=e=>{
  const catalogLine=e.target.closest("[data-catalog-q]");
@@ -364,6 +365,7 @@ const COMMIT=25,LIVE=true;
 $("#cartFoot").oninput=e=>{const i=e.target.id,v=e.target.value;if(i=="em")email=v;if(i=="nm")cname=v;if(i=="ad")addr=v};
 $("#cartFoot").onclick=e=>{const m=e.target.closest("[data-pm]");if(m){pm=m.dataset.pm;return cartUI()}
  if(e.target.id!="pay")return;const d=$("#done");
+ if(!paymentsEnabled)return d.innerHTML=`<div class="note">Online checkout is not enabled yet. Please contact the store on WhatsApp.</div>`;
  if(catalogCart.length)return d.innerHTML=`<div class="note">Catalog products are not included in the current sofa checkout. Remove them to continue.</div>`;
  if(!cname.trim()||!addr.trim()||!/^\S+@\S+\.\S+$/.test(email.trim()))return d.innerHTML=`<div class="note">Please enter your name, a valid email and your delivery address.</div>`;
  e.target.disabled=true;pay(e.target,d)};
@@ -376,6 +378,21 @@ async function pay(b,d){
   note("Redirecting to secure checkout…");location.href=j.url;
  }catch(err){note(err.message);b.disabled=false}
 }
+fetch("/api/config")
+ .then(response=>{if(!response.ok)throw new Error(`Checkout configuration failed (${response.status})`);return response.json()})
+ .then(config=>{
+  if(typeof config.payments_enabled!="boolean")throw new Error("Checkout configuration response is invalid");
+  paymentsEnabled=config.payments_enabled;
+  $("#checkoutStatus").textContent=paymentsEnabled?"Secure card checkout":"Checkout setup in progress";
+  $("#checkoutFooter").textContent=paymentsEnabled?"Online checkout is currently available for furniture.":"Online checkout is being configured; browsing is available.";
+  cartUI();
+ })
+ .catch(error=>{
+  console.error("Could not load checkout configuration",error);
+  $("#checkoutStatus").textContent="Checkout status unavailable";
+  $("#checkoutFooter").textContent="Browsing is available; checkout status is unavailable.";
+  cartUI();
+ });
 (async()=>{
  const id=new URLSearchParams(location.search).get("paid");if(!id||!LIVE)return;
  const ban=document.createElement("div");ban.className="note";ban.style.cssText="max-width:1060px;margin:10px auto";ban.textContent="Confirming your payment…";document.querySelector("header").after(ban);
@@ -425,7 +442,7 @@ renderDeals();renderFilters();renderProducts();cartUI();
   if(has(text,["warranty","guarantee"]))
    return "The phone listings currently show a 12-month warranty. Warranty terms for other products depend on the listing and should be confirmed before purchase.";
   if(has(text,["pay","payment","checkout","card","deposit","order"]))
-   return "The current secure checkout is for furniture orders and accepts card payment or pay on delivery (with a $25 commitment fee). Phone listings are browse-only for now.";
+   return paymentsEnabled?"The current secure checkout is for furniture orders and accepts card payment or pay on delivery (with a $25 commitment fee). Phone listings are browse-only for now.":"Online checkout is being set up. You can browse the store or contact us on WhatsApp for ordering help.";
   if(has(text,["iphone","apple","samsung","galaxy","phone","mobile"]))
    return `Our phone listings include Samsung Galaxy and Apple iPhone models. Prices: ${phoneProducts.map(p=>`${p.name} ${usd(p.price)}`).join("; ")}. Ask about a model for its description and storage details.`;
   if(has(text,["price","cost","how much","prices"]))
