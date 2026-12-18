@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Savanna Market – Home, Phones &amp; Appliances</title>
+<meta name="description" content="Browse Savanna Market's furniture, phones, appliances and accessories. US retail catalog with continental US delivery information.">
+<link rel="icon" href="/images/favicon_io%20(1)/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon_io%20(1)/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon_io%20(1)/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon_io%20(1)/apple-touch-icon.png">
+<link rel="manifest" href="/images/favicon_io%20(1)/site.webmanifest">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#222019;--mute:#6d675c;--line:#e6dfd2;--accent:#9a4b2a;--accent-ink:#fff;--soft:#f1ebe0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17150f;--card:#221f17;--ink:#f1ece0;--mute:#a69f8e;--line:#38342a;--accent:#d98259;--accent-ink:#1a1209;--soft:#2c281e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17150f;--card:#221f17;--ink:#f1ece0;--mute:#a69f8e;--line:#38342a;--accent:#d98259;--accent-ink:#1a1209;--soft:#2c281e;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-weight:600;margin:0}button,select,input{font:inherit;color:inherit}
+.sans,button,select,label,.tag{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:12px 20px}
+.logo{font-size:22px;font-weight:700;letter-spacing:.5px}.logo span{color:var(--accent)}
+nav{margin-left:auto;display:flex;gap:16px;align-items:center;font-size:14px}nav a{color:var(--mute);text-decoration:none}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:10px 16px;cursor:pointer;font-weight:600}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.5}
+.hero{padding:40px 20px 24px;max-width:1100px;margin:auto}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.1;max-width:640px}
+.hero p{color:var(--mute);max-width:560px}.perks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{font-size:12px;background:var(--soft);border-radius:99px;padding:4px 10px;color:var(--mute)}
+main{max-width:1100px;margin:auto;padding:0 20px 40px}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0 20px}
+.filters label{display:flex;flex-direction:column;font-size:12px;color:var(--mute);gap:4px}
+select,input[type=range]{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px}
+input[type=range]{padding:0;accent-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.card:hover{border-color:var(--accent)}.card .pic{background:var(--soft);padding:12px}.card .info{padding:12px 14px 14px}
+.price{font-weight:700}.mute{color:var(--mute);font-size:13px}
+.dots{display:flex;gap:5px;margin-top:6px}.dot{width:14px;height:14px;border-radius:50%;border:1px solid var(--line)}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:28px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:40;align-items:flex-start;justify-content:center;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 20px) 14px 20px}
+.overlay.on{display:flex}.modal{background:var(--bg);border-radius:14px;max-width:880px;width:100%;padding:20px;position:relative}
+.x{position:absolute;right:12px;top:12px;background:var(--soft);border:0;border-radius:50%;width:34px;height:34px;cursor:pointer}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media(max-width:700px){.pd{grid-template-columns:1fr}}
+.stage{background:var(--soft);border-radius:12px;padding:20px}
+.opt{margin:12px 0}.opt>b{display:block;font-size:13px;font-family:system-ui,sans-serif;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;cursor:pointer;font-size:14px}
+.chip.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.sw{width:32px;height:32px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}.sw.on{box-shadow:0 0 0 2px var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:50;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;border-left:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
+.drawer.on{transform:none}.lines{flex:1;overflow:auto}
+.line{display:flex;gap:10px;border-bottom:1px solid var(--line);padding:10px 0}.line .t{width:76px;flex:none;background:var(--soft);border-radius:8px;padding:4px}
+.sum div{display:flex;justify-content:space-between;padding:3px 0}
+.toggle{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:10px;padding:10px;margin:10px 0;cursor:pointer;font-size:14px}
+.toggle input{accent-color:var(--accent);width:18px;height:18px}
+.note{background:var(--soft);border-radius:10px;padding:10px;font-size:14px;margin-top:10px}
+.fld{width:100%;padding:10px;margin-bottom:8px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.pic.ph{padding:0}.pic img,.stage img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.stage.ph{padding:0;overflow:hidden}.stage img{border-radius:12px}
+.herobg{--hero:url("/static/img/hero.jpg");background:linear-gradient(180deg,var(--bg) 0%,var(--bg) 42%,rgba(0,0,0,0) 88%),var(--hero) center bottom/cover}
+.herobg .hero{padding-bottom:170px}
+.lounge{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}.lounge img{display:block;width:100%;height:100%;min-height:200px;object-fit:cover}.lounge div{padding:20px}@media(max-width:700px){.lounge{grid-template-columns:1fr}}
+.contact-actions{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:35;display:flex;gap:8px;align-items:center}
+.chatfab{background:var(--accent);color:var(--accent-ink);border:0;border-radius:99px;padding:12px 18px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.whatsappfab{color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:99px;padding:11px 16px;font-weight:600;text-decoration:none;white-space:nowrap}
+.whatsappfab[aria-disabled="true"]{opacity:.65;cursor:default}
+.chat{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 76px);z-index:45;width:min(360px,calc(100vw - 32px));height:min(480px,calc(100% - 160px));background:var(--bg);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.chath{display:flex;flex-direction:column;padding:12px 40px 10px 14px;border-bottom:1px solid var(--line);position:relative;background:var(--card)}
+.x2{position:absolute;right:8px;top:8px;background:var(--soft);border:0;border-radius:50%;width:28px;height:28px;cursor:pointer}
+.chatm{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.b{max-width:82%;padding:8px 12px;border-radius:14px;font:14px/1.4 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.b.me{align-self:flex-end;background:var(--accent);color:var(--accent-ink)}.b.op{align-self:flex-start;background:var(--soft)}.b.sys{align-self:center;color:var(--mute);font-size:12px}
+.chatf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.chatf .fld{margin:0;flex:1;width:auto;min-width:0}
+.chat[hidden],.chatf[hidden]{display:none}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:24px}
+.category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.category-card{min-height:110px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;color:var(--ink)}
+.category-card:hover,.category-card:focus-visible{border-color:var(--accent);outline-color:var(--accent)}
+.category-card strong{display:block;font:600 17px system-ui,sans-serif}.category-card span{display:block;color:var(--mute);font-size:13px;margin-top:5px}
+.deals{margin:28px 0}.deal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.deal{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.deal .btn{align-self:flex-start;margin-top:auto}.catalog-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.catalog-head h2{font-size:26px}.filters{margin-top:12px}.filters input[type=search],.filters input[type=number]{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px}
+.product-tag{display:inline-block;background:var(--soft);border-radius:99px;color:var(--mute);font:600 11px system-ui,sans-serif;padding:3px 8px}
+.product-art{min-height:150px;display:grid;place-items:center;background:var(--soft);font-size:52px}
+.card .quick-add{margin:0 12px 12px;align-self:flex-start}
+.delivery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.delivery-card{background:var(--soft);border-radius:10px;padding:14px}
+.bundle{background:var(--soft);padding:12px;border-radius:10px;margin:14px 0}
+.bundle label{display:flex;gap:8px;align-items:center;margin-top:8px}
+@media(max-width:650px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding:10px 14px}nav{gap:10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Savanna<span>Market</span></div>
+  <nav><a href="#shop">Browse</a><a href="#delivery">Delivery</a><button class="btn" id="cartBtn">Cart (<span id="cc">0</span>)</button></nav>
+</header>
+
+<div class="herobg"><div class="hero">
+  <span class="product-tag">SHOP SAVANNA MARKET</span>
+  <h1>Good finds for your home and everyday life.</h1>
+  <p>Explore furniture, phones, appliances and accessories. Browse product details, pricing and delivery information.</p>
+  <div class="perks"><span class="tag">Warranty details by product</span><span class="tag">US nationwide delivery</span><span class="tag">Secure card checkout</span></div>
+  <a class="btn" href="#catalog" style="display:inline-block;text-decoration:none">Shop products</a>
+</div></div>
+
+<main id="shop">
+  <section class="deals" id="deals">
+    <div class="catalog-head"><div><h2>Explore our collections</h2><div class="mute">Browse furniture, phones and home essentials.</div></div></div>
+    <div class="deal-grid" id="dealGrid"></div>
+  </section>
+
+  <section aria-labelledby="categoriesTitle">
+    <h2 id="categoriesTitle">Shop by category</h2>
+    <div class="category-grid">
+      <button class="category-card" data-category="furniture"><strong>Furniture</strong><span>Living room, bedroom &amp; dining</span></button>
+      <button class="category-card" data-category="phones"><strong>Phones</strong><span>Browse by brand, storage &amp; warranty</span></button>
+      <button class="category-card" data-category="appliances"><strong>Appliances</strong><span>Compare capacity, wattage &amp; warranty</span></button>
+      <button class="category-card" data-category="accessories"><strong>Accessories</strong><span>Quick-add essentials &amp; bundles</span></button>
+    </div>
+  </section>
+
+  <section id="catalog" aria-labelledby="catalogTitle">
+  <div class="catalog-head"><div><span class="product-tag">OUR COLLECTION</span><h2 id="catalogTitle">Furniture</h2></div><div class="mute" id="count" aria-live="polite"></div></div>
+  <div class="filters" id="filterControls" aria-label="Product filters"></div>
+  <div class="grid" id="grid"></div>
+  <div class="mute" id="empty" style="display:none;padding:30px;text-align:center">No products match these filters.</div>
+  </section>
+
+  <section class="box" id="delivery">
+    <h2>Delivery information</h2>
+    <p class="mute">Delivery and checkout are configured for customers throughout the United States. Delivery charges are based on the selected US delivery zone.</p>
+    <div class="delivery-grid">
+      <div class="delivery-card"><b>Local US delivery</b><div class="mute">Local metro-area delivery coverage and fees.</div></div>
+      <div class="delivery-card"><b>Nationwide US delivery</b><div class="mute">Delivery available across the continental US, Alaska and Hawaii.</div></div>
+      <div class="delivery-card"><b>Warranty</b><div class="mute">Warranty information varies by product. See each listing for details.</div></div>
+    </div>
+  </section>
+</main>
+<footer>Savanna Market · Shop furniture, phones, appliances and accessories. Online checkout is currently available for furniture.</footer>
+
+<div class="contact-actions">
+  <button class="chatfab" id="chatFab" aria-label="Chat with our assistant">💬 Chat with us</button>
+  <a class="whatsappfab" id="whatsappBtn" href="#" aria-disabled="true">WhatsApp link coming soon</a>
+</div>
+<section class="chat" id="chat" hidden aria-label="Chat with the Savanna Market assistant">
+  <div class="chath"><b>Savanna Market assistant</b><span class="mute">Instant product and store answers</span><button class="x2" id="chatX" aria-label="Close chat">✕</button></div>
+  <div class="chatm" id="chatM" aria-live="polite"></div>
+  <div class="chatf"><input id="cin" class="fld" placeholder="Ask about phones, furniture, delivery…" maxlength="500"><button class="btn" id="csend">Send</button></div>
+</section>
+<div class="overlay" id="ov"><div class="modal" id="modal"></div></div>
+<aside class="drawer" id="drawer">
+  <div class="row" style="justify-content:space-between;align-items:center"><h2>Your cart</h2><button class="btn alt" id="closeCart">Close</button></div>
+  <div class="lines" id="lines"></div>
+  <div id="cartFoot"></div>
+</aside>
+
+<script>
+const IMG={"1":"/static/img/p1.jpg","2":"/static/img/p2.jpg","4":"/static/img/p4.jpg","5":"/static/img/p5.jpg","6":"/static/img/p6.jpg","8":"/static/img/p8.jpg"};
+const IMG_ALT={"1":"Tan three-seat sofa in a bright living room","2":"Brown L-shaped sectional sofa","4":"Light gray sectional sofa with a chaise","5":"Beige loveseat displayed with an armchair","6":"Deep green L-shaped chaise sofa","8":"Gray sofa with tufted cushions"};
+const MATS={Fabric:0,Velvet:20,Leather:50};
+const COLORS={Charcoal:"#4a4f57",Sand:"#cbb79a",Forest:"#3f5b49",Terracotta:"#b4623f",Navy:"#2e3f5c"};
+const ZONES=[["Local metro area (within 50 miles)",99,"3–5 days · white-glove van"],["Same or neighboring state",199,"5–7 days · white-glove truck"],["Elsewhere in the continental US",299,"7–10 days · freight truck"],["Alaska & Hawaii",499,"10–14 days · freight + ship"]];
+const P=[
+{id:1,n:"Brooklyn 3-Seater",s:"3-Seater",m:["Fabric","Velvet","Leather"],k:3,p:349,d:[210,92,85],b:"Deep cushions and a solid hardwood frame. The everyday family sofa."},
+{id:2,n:"Austin L-Shape",s:"L-Shaped",m:["Fabric","Velvet"],k:5,p:449,d:[280,180,88],b:"A generous chaise for lounging. Choose a left or right-hand layout."},
+{id:3,n:"Aspen Recliner Duo",s:"Recliner",m:["Leather","Fabric"],k:2,p:399,d:[170,95,102],b:"Two manual recliners with a fold-down footrest and padded headrests."},
+{id:4,n:"Chicago Modular Sectional",s:"Sectional",m:["Fabric","Leather"],k:6,p:449,d:[330,200,86],b:"Six seats, rearrangeable modules. Fits big living rooms and entertainers."},
+{id:5,n:"Portland Loveseat",s:"2-Seater",m:["Velvet","Fabric"],k:2,p:339,d:[155,86,82],b:"Compact and elegant, ideal for apartments and smaller rooms."},
+{id:6,n:"Napa Chaise L-Shape",s:"L-Shaped",m:["Velvet","Leather","Fabric"],k:4,p:429,d:[250,160,85],b:"Slimmer L-shape with high-resilience foam and brass-tone legs."},
+{id:7,n:"Beverly Recliner Sectional",s:"Sectional",m:["Leather"],k:5,p:499,d:[300,190,100],b:"Premium leather sectional with two power-free recliner seats."},
+{id:8,n:"Savannah 3-Seater Classic",s:"3-Seater",m:["Fabric","Velvet"],k:3,p:319,d:[200,90,84],b:"Rolled arms, tufted back. Timeless lines at an easy price."}];
+const CATEGORY_NAMES={furniture:"Furniture",phones:"Phones",appliances:"Appliances",accessories:"Accessories"};
+const CATEGORY_PRODUCTS=[
+ {id:"bedroom-set",category:"furniture",name:"Bedroom furniture set",room:"Bedroom",materials:["Wood"],width:180,depth:210,height:100,price:899,image:"/images/Bedroom%20Furniture%20set.jpg",imageAlt:"Neutral bedroom with a padded bed, matching bedside tables and an upholstered chair",description:"A modern bedroom set with a padded bed, matching bedside tables and an upholstered chair."},
+ {id:"dining-table-light",category:"furniture",name:"Light-Wood Dining Table & Chairs",room:"Dining",price:250,image:"/static/img/dining-table-light-wood.jpg",imageAlt:"Light-toned dining table with white chairs beneath a pendant light",description:"A light-toned dining table with white chairs creates a bright, relaxed setting. Its simple lines suit casual everyday dining."},
+ {id:"dining-chairs-neutral",category:"furniture",name:"Contemporary Upholstered Dining Chairs",room:"Dining",price:450,image:"/static/img/dining-chairs-neutral.jpg",imageAlt:"Upholstered dining chairs in a contemporary room with pendant lights",description:"A contemporary dining area with upholstered chairs and warm pendant lighting. Neutral finishes give the room a calm, polished look."},
+ {id:"dining-set-classic",category:"furniture",name:"Classic Dark Dining Set",room:"Dining",price:420,image:"/static/img/dining-set-classic.jpg",imageAlt:"Dark dining table and upholstered chairs in a bright kitchen",description:"A dark dining table and matching upholstered chairs stand out against bright cabinetry. Ornate chair details lend the setting a classic, formal feel."},
+ {id:"dining-chairs-wood",category:"furniture",name:"Wood-Tone Dining Chairs",room:"Dining",price:350,image:"/static/img/dining-chairs-wood.jpg",imageAlt:"Close view of wood-tone dining chairs with gray cushioned seats",description:"Wood-tone frames and gray cushioned seats bring a comfortable, modern look to this dining arrangement. The close-up highlights the chair shape and finish."},
+ {id:"iphone-13",category:"phones",name:"Apple iPhone 13",brand:"Apple",storage:"128 GB",warrantyMonths:"12 months",price:599,image:"/images/iphones/i 13.webp",imageAlt:"Apple iPhone 13",description:"The iPhone 13 combines a bright Super Retina XDR display, a capable dual-camera system and all-day battery life in a compact design."},
+ {id:"iphone-15",category:"phones",name:"Apple iPhone 15",brand:"Apple",storage:"128 GB",warrantyMonths:"12 months",price:799,image:"/images/iphones/i 15.webp",imageAlt:"Apple iPhone 15",description:"The iPhone 15 features a 6.1-inch display, Dynamic Island and a 48MP main camera for detailed photos and everyday performance."},
+ {id:"iphone-16",category:"phones",name:"Apple iPhone 16",brand:"Apple",storage:"128 GB",warrantyMonths:"12 months",price:899,image:"/images/iphones/i 16.webp",imageAlt:"Apple iPhone 16",description:"The iPhone 16 offers a modern A-series processor, dual-camera photography and Apple Intelligence-ready performance."},
+ {id:"iphone-17",category:"phones",name:"Apple iPhone 17",brand:"Apple",storage:"256 GB",warrantyMonths:"12 months",price:1099,image:"/images/iphones/1 17.webp",imageAlt:"Apple iPhone 17",description:"The iPhone 17 delivers flagship Apple performance, a large vibrant display and an advanced camera system for work and entertainment."},
+ {id:"iphone-18",category:"phones",name:"Apple iPhone 18",brand:"Apple",storage:"256 GB",warrantyMonths:"12 months",price:1299,image:"/images/iphones/i 18.webp",imageAlt:"Apple iPhone 18",description:"The iPhone 18 is positioned as a premium smartphone with a refined display, next-generation chipset and high-resolution cameras."},
+ {id:"samsung-s20",category:"phones",name:"Samsung Galaxy S20",brand:"Samsung",storage:"128 GB",warrantyMonths:"12 months",price:399,image:"/images/samsung/s20.jpg",imageAlt:"Samsung Galaxy S20",description:"The Galaxy S20 offers a smooth AMOLED display, versatile triple-camera setup and 5G-ready performance for everyday use."},
+ {id:"samsung-s22",category:"phones",name:"Samsung Galaxy S22",brand:"Samsung",storage:"128 GB",warrantyMonths:"12 months",price:499,image:"/images/samsung/s22.jpg",imageAlt:"Samsung Galaxy S22",description:"The compact Galaxy S22 features a bright high-refresh-rate display, powerful performance and a dependable pro-grade camera."},
+ {id:"samsung-s23",category:"phones",name:"Samsung Galaxy S23",brand:"Samsung",storage:"256 GB",warrantyMonths:"12 months",price:699,image:"/images/samsung/s23.webp",imageAlt:"Samsung Galaxy S23",description:"The Galaxy S23 combines a fast processor, advanced night photography and premium Samsung software in a compact flagship body."},
+ {id:"samsung-s24",category:"phones",name:"Samsung Galaxy S24",brand:"Samsung",storage:"256 GB",warrantyMonths:"12 months",price:799,image:"/images/samsung/s24.webp",imageAlt:"Samsung Galaxy S24",description:"The Galaxy S24 adds Galaxy AI tools, a polished high-resolution display and a versatile camera system for communication and creativity."},
+ {id:"samsung-s25",category:"phones",name:"Samsung Galaxy S25",brand:"Samsung",storage:"256 GB",warrantyMonths:"12 months",price:899,image:"/images/samsung/s25.webp",imageAlt:"Samsung Galaxy S25",description:"The Galaxy S25 delivers a premium AMOLED experience, fast current-generation performance and a flexible triple-camera system."},
+ {id:"samsung-s26",category:"phones",name:"Samsung Galaxy S26",brand:"Samsung",storage:"256 GB",warrantyMonths:"12 months",price:999,image:"/images/samsung/s26.webp",imageAlt:"Samsung Galaxy S26",description:"The Galaxy S26 is a current flagship-style Samsung smartphone with a large high-refresh display, strong processor and advanced cameras."},
+ {id:"blender",category:"appliances",name:"Blender",capacity:"1.5 L",wattage:"800 W",warrantyMonths:"12 months",icon:"🥤",description:"Contact us for current availability, brand information and pricing."},
+ {id:"microwave",category:"appliances",name:"Microwave",capacity:"20 L",wattage:"1,200 W",warrantyMonths:"24 months",icon:"♨️",description:"Contact us for current availability, brand information and pricing."},
+ {id:"fast-charger",category:"accessories",name:"Fast charger",icon:"🔌",description:"Contact us to confirm connector compatibility and pricing."},
+ {id:"screen-protector",category:"accessories",name:"Screen protector",icon:"📱",description:"Contact us to confirm compatible phone models and pricing."}
+];
+const $=s=>document.querySelector(s),usd=n=>"$"+Math.round(n).toLocaleString("en-US");
+let activeCategory="furniture",browseFilters={},cart=[],catalogCart=[],zone=0,deposit=false,cur=null,pm="card",email="",cname="",addr="";
+
+function sofa(style,col,flip){
+ const sh=(c,o)=>`<rect ${c} fill="#000" opacity="${o}"/>`;
+ let g=`<ellipse cx="150" cy="148" rx="128" ry="6" fill="#000" opacity=".12"/>`;
+ const r=(x,y,w,h,rx,o)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${col}"/>${o?`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${o>0?"#fff":"#000"}" opacity="${Math.abs(o)}"/>`:""}`;
+ const legs=xs=>xs.map(x=>`<rect x="${x}" y="130" width="6" height="14" rx="2" fill="#3a2a1f"/>`).join("");
+ if(style=="Recliner"){g+=r(30,40,110,74,16)+r(160,40,110,74,16)+r(24,92,122,30,10,.1)+r(154,92,122,30,10,.1)+r(16,70,26,58,12,-.15)+r(258,70,26,58,12,-.15)+r(40,120,90,16,7,-.2)+r(170,120,90,16,7,-.2)+legs([36,250]);}
+ else if(style=="L-Shaped"){g+=r(24,34,252,64,16)+r(14,86,196,38,10,.1)+r(200,88,86,50,10,.08)+r(10,62,28,64,12,-.15)+r(182,96,2,2,0)+legs([30,190,262]);}
+ else if(style=="Sectional"){g+=r(14,30,272,66,16)+r(14,86,170,38,10,.1)+r(176,86,110,38,10,.05)+r(190,110,96,28,10,-.1)+r(6,60,26,68,12,-.15)+legs([20,150,270]);}
+ else if(style=="2-Seater"){g+=r(60,38,180,60,16)+r(52,86,196,38,10,.1)+r(40,64,28,64,12,-.15)+r(232,64,28,64,12,-.15)+legs([62,232]);}
+ else {g+=r(26,34,248,64,16)+r(18,86,264,38,10,.1)+r(8,62,30,68,12,-.15)+r(262,62,30,68,12,-.15)+legs([30,264]);}
+ return `<svg viewBox="0 0 300 156" width="100%" role="img" aria-label="${style} sofa preview"><g ${flip?'transform="translate(300,0) scale(-1,1)"':""}>${g}</g></svg>`;
+}
+const hasOrient=p=>/L-Shaped|Sectional/.test(p.s);
+const unit=(p,m)=>p.p+MATS[m]-(MATS[p.m[0]]);
+
+function selectFilter(id,label,values){
+ return `<label>${label}<select data-filter="${id}"><option value="all">All</option>${values.map(v=>`<option value="${v}">${v}</option>`).join("")}</select></label>`;
+}
+function dimensionFilter(id,label,values){
+ return `<label>${label}<select data-filter="${id}"><option value="all">Any</option>${values.map(v=>`<option value="${v}">Up to ${v} cm</option>`).join("")}</select></label>`;
+}
+function renderFilters(){
+ let html=`<label style="flex:1 1 200px">Search<input data-filter="q" type="search" value="${browseFilters.q||""}" placeholder="Search ${CATEGORY_NAMES[activeCategory].toLowerCase()}"></label>`;
+ if(activeCategory=="furniture"){
+  html+=selectFilter("room","Room",["Living Room","Bedroom","Dining"])+selectFilter("material","Material",["Fabric","Velvet","Leather","Wood"]);
+  html+=dimensionFilter("maxWidth","Max width",["120","160","200","260","350"])+dimensionFilter("maxDepth","Max depth",["60","90","120","160","220"])+dimensionFilter("maxHeight","Max height",["80","100","120","160"]);
+ }else if(activeCategory=="phones"){
+  html+=selectFilter("brand","Brand",["Apple","Samsung"])+selectFilter("storage","Storage",["128 GB","256 GB"])+selectFilter("warrantyMonths","Warranty",["12 months"]);
+ }else if(activeCategory=="appliances"){
+  html+=selectFilter("capacity","Capacity",["1.5 L","20 L"])+selectFilter("wattage","Wattage",["800 W","1,200 W"])+selectFilter("warrantyMonths","Warranty",["12 months","24 months"]);
+ }
+ $("#filterControls").innerHTML=html+`<button class="btn alt" id="reset">Clear filters</button>`;
+ $("#filterControls").oninput=$("#filterControls").onchange=e=>{
+  const key=e.target.dataset.filter;if(!key)return;
+  browseFilters[key]=key=="q"?e.target.value.toLowerCase().trim():e.target.value;
+  renderProducts();
+ };
+ $("#reset").onclick=()=>{browseFilters={};renderFilters();renderProducts()};
+}
+function sofaItem(p){
+ return {source:"sofa",id:String(p.id),name:p.n,room:"Living Room",materials:p.m,width:p.d[0],depth:p.d[1],height:p.d[2],searchText:`${p.n} ${p.s} ${p.m.join(" ")} ${p.b}`,raw:p};
+}
+function matchesFilters(p){
+ const f=browseFilters, q=f.q||"";
+ const text=(p.searchText||`${p.name} ${p.room||""} ${(p.materials||[]).join(" ")} ${p.brand||""} ${p.storage||""} ${p.capacity||""} ${p.wattage||""} ${p.description||""}`).toLowerCase();
+ if(q&&!text.includes(q))return false;
+ if(f.room&&f.room!="all"&&p.room!=f.room)return false;
+ if(f.material&&f.material!="all"&&!(p.materials||[]).includes(f.material))return false;
+ if(f.maxWidth&&p.width>Number(f.maxWidth))return false;
+ if(f.maxDepth&&p.depth>Number(f.maxDepth))return false;
+ if(f.maxHeight&&p.height>Number(f.maxHeight))return false;
+ for(const key of ["brand","storage","capacity","wattage","warrantyMonths"])
+  if(f[key]&&f[key]!="all"&&p[key]!=f[key])return false;
+ return true;
+}
+function renderSofaCard(p){
+ const x=p.raw;
+ return `<div class="card" data-sofa-id="${x.id}"><div class="pic${IMG[x.id]?" ph":""}">${IMG[x.id]?`<img src="${IMG[x.id]}" alt="${IMG_ALT[x.id]}" loading="lazy">`:sofa(x.s,COLORS.Sand)}</div><div class="info"><h3>${x.n}</h3><div class="mute">${x.s} · ${x.k} seats · ${x.m.join(", ")}</div><div class="price" style="margin-top:6px">From ${usd(x.p)}</div><div class="dots">${Object.values(COLORS).map(c=>`<span class="dot" style="background:${c}"></span>`).join("")}</div></div></div>`;
+}
+function renderCatalogCard(p){
+ const details=p.category=="furniture"?[p.room,(p.materials||[]).join(", "),p.width&&`Approx. dimensions: ${p.width} × ${p.depth} cm`].filter(Boolean).join(" · "):
+  [p.brand,p.storage,p.capacity,p.wattage,p.warrantyMonths].filter(Boolean).join(" · ");
+ const art=p.image?`<img src="${p.image}" alt="${p.imageAlt||p.name}" loading="lazy">`:`<div class="product-art" aria-hidden="true">${p.icon||"🛍️"}</div>`;
+ const listingLabel={furniture:"Furniture",phones:"Phone",appliances:"Appliance",accessories:"Accessory"}[p.category]||"Product";
+ const price=p.price?`<div class="price" style="margin-top:8px">${usd(p.price)}</div>`:`<div class="mute" style="margin-top:8px">Pricing available on request</div>`;
+ return `<div class="card" data-catalog-id="${p.id}"><div class="pic">${art}</div><div class="info"><span class="product-tag">${listingLabel}</span><h3>${p.name}</h3><div class="mute">${details||"Contact us for product details"}</div>${price}</div>${p.category=="accessories"?`<button class="btn quick-add" data-quick-add="${p.id}">Add to cart</button>`:""}</div>`;
+}
+function renderProducts(){
+ const items=activeCategory=="furniture"?[...P.map(sofaItem),...CATEGORY_PRODUCTS.filter(p=>p.category=="furniture")]:CATEGORY_PRODUCTS.filter(p=>p.category==activeCategory);
+ const results=items.filter(matchesFilters);
+ const countLabel={furniture:results.length==1?"furniture item":"furniture items",phones:results.length==1?"phone listing":"phone listings",appliances:results.length==1?"appliance listing":"appliance listings",accessories:results.length==1?"accessory":"accessories"}[activeCategory];
+ $("#count").textContent=`${results.length} ${countLabel}`;
+ $("#empty").style.display=results.length?"none":"block";
+ $("#grid").innerHTML=results.map(p=>p.source=="sofa"?renderSofaCard(p):renderCatalogCard(p)).join("");
+}
+function renderDeals(){
+ $("#dealGrid").innerHTML=`<article class="deal"><span class="product-tag">Furniture</span><h3>Living room favorites</h3><div class="mute">Explore sofas and seating for your home.</div><button class="btn alt" data-category="furniture">Browse furniture</button></article>
+ <article class="deal"><span class="product-tag">Phones</span><h3>Phones &amp; accessories</h3><div class="mute">Browse Samsung and iPhone models and accessories.</div><button class="btn alt" data-category="phones">Browse phones</button></article>
+ <article class="deal"><span class="product-tag">Home essentials</span><h3>Appliances</h3><div class="mute">Explore appliances, including blenders and microwaves.</div><button class="btn alt" data-category="appliances">Browse appliances</button></article>`;
+}
+function setCategory(category,scroll){
+ if(!CATEGORY_NAMES[category])return;
+ activeCategory=category;browseFilters={};$("#catalogTitle").textContent=CATEGORY_NAMES[category];
+ renderFilters();renderProducts();history.replaceState(null,"","#category-"+category);
+ if(scroll)$("#catalog").scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(b)setCategory(b.dataset.category,true)});
+$("#grid").onclick=e=>{
+ const quick=e.target.closest("[data-quick-add]");
+ if(quick){addCatalogItem(quick.dataset.quickAdd,1);$("#drawer").classList.add("on");return}
+ const card=e.target.closest(".card");if(!card)return;
+ if(card.dataset.sofaId)open(+card.dataset.sofaId);else if(card.dataset.catalogId)openCatalogItem(card.dataset.catalogId);
+};
+
+function open(id){const p=P.find(x=>x.id==id);cur={p,m:p.m[0],c:"Sand",o:"Left",v:"photo"};drawModal();$("#ov").classList.add("on")}
+function openCatalogItem(id){
+ const p=CATEGORY_PRODUCTS.find(x=>x.id==id);if(!p)return;
+ const specs=[p.room,p.materials&&p.materials.join(", "),p.brand,p.storage,p.capacity,p.wattage,p.warrantyMonths,
+  p.width&&`Approximate dimensions: ${p.width} × ${p.depth} × ${p.height} cm`].filter(Boolean).join(" · ");
+ const bundle=p.category=="appliances"?`<div class="bundle"><b>Complete the setup</b><div class="mute">Optional accessories</div><label><input type="checkbox" data-bundle="fast-charger"> Add a fast charger</label><label><input type="checkbox" data-bundle="screen-protector"> Add a screen protector</label></div>`:"";
+ const art=p.image?`<img src="${p.image}" alt="${p.imageAlt||p.name}">`:`<div class="product-art" aria-hidden="true">${p.icon||"🛍️"}</div>`;
+ const price=p.price?`<div class="price" style="font-size:24px;margin:10px 0">${usd(p.price)}</div>`:"";
+ const label={furniture:"Furniture",phones:"Phone",appliances:"Appliance",accessories:"Accessory"}[p.category]||"Product";
+ const cartAction=p.category=="phones"?"":`<button class="btn" data-catalog-add="${p.id}">Add to cart</button>`;
+ const pricingNote=p.price?"":`<br>Contact us for current availability and pricing.`;
+ $("#modal").innerHTML=`<button class="x" id="mx" aria-label="Close">✕</button><div class="pd"><div>${art}</div><div><span class="product-tag">${label}</span><h2 style="margin-top:8px">${p.name}</h2><p class="mute">${p.description}</p>${price}<div class="note">${specs||"Contact us for product details"}${p.warrantyMonths?`<br>${p.warrantyMonths} warranty`:""}${pricingNote}</div>${bundle}${cartAction}</div></div>`;
+ $("#ov").classList.add("on");
+}
+function addCatalogItem(id,qty){
+ if(!CATEGORY_PRODUCTS.some(p=>p.id==id))return;
+ const item=catalogCart.find(x=>x.id==id);
+ if(item)item.qty+=qty;else catalogCart.push({id,qty});
+ cartUI();
+}
+function drawModal(){
+ const {p,m,c,o,v}=cur,pr=unit(p,m),ph=IMG[p.id]&&v!="prev";
+ $("#modal").innerHTML=`<button class="x" id="mx" aria-label="Close">✕</button><div class="pd">
+ <div><div class="stage${ph?" ph":""}">${ph?`<img src="${IMG[p.id]}" alt="${IMG_ALT[p.id]}">`:sofa(p.s,COLORS[c],hasOrient(p)&&o=="Right")}</div>${IMG[p.id]?`<div class="chips" style="margin-top:8px"><button class="chip ${ph?"on":""}" data-k="v" data-v="photo">Photo</button><button class="chip ${ph?"":"on"}" data-k="v" data-v="prev">Preview your color</button></div><div class="mute" style="margin-top:6px">Photos show a representative finish. Choose a color to preview it.</div>`:""}
+ <h3 style="margin-top:16px">Dimensions &amp; room fit</h3>
+ <table><tr><th>Length</th><td>${(p.d[0]/2.54).toFixed(0)} in (${p.d[0]} cm)</td></tr><tr><th>Depth</th><td>${(p.d[1]/2.54).toFixed(0)} in (${p.d[1]} cm)</td></tr><tr><th>Height</th><td>${(p.d[2]/2.54).toFixed(0)} in (${p.d[2]} cm)</td></tr><tr><th>Seat height</th><td>18 in (45 cm)</td></tr></table>
+ <div class="note">Measure your door width and stairwell. Needs a doorway of at least <b>${Math.round(Math.max(75,Math.round(p.d[1]*0.7))/2.54)} in</b> to pass through. Sectionals arrive in modules for tight access.</div></div>
+ <div><h2>${p.n}</h2><p class="mute">${p.b}</p><div class="price" style="font-size:24px" id="mp">${usd(pr)}</div>
+ <div class="opt"><b>Material</b><div class="chips">${p.m.map(x=>`<button class="chip ${x==m?"on":""}" data-k="m" data-v="${x}">${x}${MATS[x]-MATS[p.m[0]]>0?" +"+usd(MATS[x]-MATS[p.m[0]]):""}</button>`).join("")}</div></div>
+ <div class="opt"><b>Color: ${c}</b><div class="chips">${Object.entries(COLORS).map(([k,v])=>`<button class="sw ${k==c?"on":""}" style="background:${v}" title="${k}" aria-label="${k}" data-k="c" data-v="${k}"></button>`).join("")}</div></div>
+ ${hasOrient(p)?`<div class="opt"><b>Chaise side</b><div class="chips">${["Left","Right"].map(x=>`<button class="chip ${x==o?"on":""}" data-k="o" data-v="${x}">${x}-hand</button>`).join("")}</div></div>`:""}
+ <div class="note">Custom fabric from your own swatch? Contact us after you order. Made-to-order takes 3–4 weeks.</div>
+ <div class="row" style="margin-top:14px"><button class="btn" id="add">Add to cart</button></div></div></div>`;
+}
+$("#modal").onclick=e=>{
+ if(e.target.id=="mx")return $("#ov").classList.remove("on");
+ const catalogAdd=e.target.closest("[data-catalog-add]");
+ if(catalogAdd){
+  addCatalogItem(catalogAdd.dataset.catalogAdd,1);
+  $("#modal").querySelectorAll("[data-bundle]:checked").forEach(x=>addCatalogItem(x.dataset.bundle,1));
+  $("#ov").classList.remove("on");$("#drawer").classList.add("on");return;
+ }
+ const b=e.target.closest("[data-k]");if(b){cur[b.dataset.k]=b.dataset.v;if(b.dataset.k=="c"||b.dataset.k=="o")cur.v="prev";drawModal()}
+ if(e.target.id=="add"){const {p,m,c,o}=cur;const key=[p.id,m,c,hasOrient(p)?o:""].join("|");const ex=cart.find(x=>x.key==key);ex?ex.q++:cart.push({key,p,m,c,o:hasOrient(p)?o:"",q:1});$("#ov").classList.remove("on");cartUI();$("#drawer").classList.add("on")}
+};
+$("#ov").onclick=e=>{if(e.target.id=="ov")$("#ov").classList.remove("on")};
+
+function zoneOpts(){return ZONES.map((z,i)=>`<option value="${i}" ${i==zone?"selected":""}>${z[0]}</option>`).join("")}
+function cartUI(){
+ const sofaCount=cart.reduce((a,x)=>a+x.q,0),catalogCount=catalogCart.reduce((a,x)=>a+x.qty,0),n=sofaCount+catalogCount;$("#cc").textContent=n;
+ const big=cart.some(x=>x.p.k>=4);const fee=cart.length?ZONES[zone][1]*(big?1.25:1):0;
+ const sub=cart.reduce((a,x)=>a+unit(x.p,x.m)*x.q,0),tot=sub+fee,dep=Math.round(tot/2),cod=pm=="cod",due=cod?COMMIT:deposit?dep:tot;
+ const sofaLines=cart.map((x,i)=>`<div class="line"><div class="t">${IMG[x.p.id]?`<img src="${IMG[x.p.id]}" alt="" style="width:100%;border-radius:6px;display:block">`:sofa(x.p.s,COLORS[x.c],x.o=="Right")}</div><div style="flex:1"><b>${x.p.n}</b><div class="mute">${x.m} · ${x.c}${x.o?" · "+x.o+"-hand":""}</div><div class="row" style="align-items:center;margin-top:4px"><button class="chip" data-q="${i}" data-d="-1">−</button><span>${x.q}</span><button class="chip" data-q="${i}" data-d="1">+</button><span class="price" style="margin-left:auto">${usd(unit(x.p,x.m)*x.q)}</span></div></div></div>`).join("");
+ const catalogLines=catalogCart.map((x,i)=>{const p=CATEGORY_PRODUCTS.find(y=>y.id==x.id);const art=p.image?`<img src="${p.image}" alt="" style="width:100%;border-radius:6px;display:block">`:`<span aria-hidden="true">${p.icon||"📦"}</span>`;return `<div class="line"><div class="t">${art}</div><div style="flex:1"><b>${p.name}</b><div class="mute">${p.price?usd(p.price):"Pricing available on request"}</div><div class="row" style="align-items:center;margin-top:4px"><button class="chip" data-catalog-q="${i}" data-d="-1">−</button><span>${x.qty}</span><button class="chip" data-catalog-q="${i}" data-d="1">+</button></div></div></div>`}).join("");
+ $("#lines").innerHTML=sofaLines+catalogLines||`<p class="mute">Your cart is empty.</p>`;
+ const catalogNotice=catalogCart.length?`<div class="note">Catalog products are not included in the current sofa checkout. Remove them to continue.</div>`:"";
+ $("#cartFoot").innerHTML=cart.length?`${catalogNotice}<label class="sans mute" style="font-size:12px">Delivery area</label><select id="cz" style="width:100%;margin-bottom:8px">${zoneOpts()}</select>
+ <label class="toggle"><input type="checkbox" id="dep" ${deposit&&!cod?"checked":""} ${cod?"disabled":""}><span><b>Pay 50% deposit now</b><br><span class="mute">Balance due on delivery. Great for custom orders.</span></span></label>
+ <div class="sum"><div><span>Subtotal</span><span>${usd(sub)}</span></div><div><span>Delivery</span><span>${usd(fee)}</span></div><div><b>Total</b><b>${usd(tot)}</b></div>
+ <div class="price" style="font-size:18px"><span>Due today</span><span>${usd(due)}</span></div>${due<tot?`<div class="mute"><span>Balance on delivery</span><span>${usd(tot-due)}</span></div>`:""}</div>
+ <input id="nm" class="fld" placeholder="Full name" value="${cname}"><input id="em" class="fld" type="email" placeholder="Email for your receipt" value="${email}"><input id="ad" class="fld" placeholder="Delivery address (street, city, state, ZIP)" value="${addr}"><div class="opt"><b>Payment method</b><div class="chips">${[["card","Pay by card"],["cod","Pay on delivery"]].map(([k,l])=>`<button class="chip ${pm==k?"on":""}" data-pm="${k}">${l}</button>`).join("")}</div></div>${cod?`<div class="note">Pay on delivery: a $25 commitment fee by card confirms your order. You pay the rest when the sofa arrives.</div>`:""}<button class="btn" style="width:100%;margin-top:10px" id="pay" data-due="${due}">Pay ${usd(due)} securely</button><div class="mute" style="text-align:center;margin-top:6px">Secure card checkout. All prices in US dollars.</div><div id="done"></div>`:catalogNotice;
+}
+$("#lines").onclick=e=>{
+ const catalogLine=e.target.closest("[data-catalog-q]");
+ if(catalogLine){const i=+catalogLine.dataset.catalogQ;catalogCart[i].qty+=+catalogLine.dataset.d;if(catalogCart[i].qty<1)catalogCart.splice(i,1);cartUI();return}
+ const b=e.target.closest("[data-q]");if(!b)return;const x=cart[+b.dataset.q];x.q+=+b.dataset.d;if(x.q<1)cart.splice(+b.dataset.q,1);cartUI()
+};
+$("#cartFoot").onchange=e=>{const i=e.target.id;if(i=="cz")zone=+e.target.value;else if(i=="dep")deposit=e.target.checked;else return;cartUI()};
+const COMMIT=25,LIVE=true;
+$("#cartFoot").oninput=e=>{const i=e.target.id,v=e.target.value;if(i=="em")email=v;if(i=="nm")cname=v;if(i=="ad")addr=v};
+$("#cartFoot").onclick=e=>{const m=e.target.closest("[data-pm]");if(m){pm=m.dataset.pm;return cartUI()}
+ if(e.target.id!="pay")return;const d=$("#done");
+ if(catalogCart.length)return d.innerHTML=`<div class="note">Catalog products are not included in the current sofa checkout. Remove them to continue.</div>`;
+ if(!cname.trim()||!addr.trim()||!/^\S+@\S+\.\S+$/.test(email.trim()))return d.innerHTML=`<div class="note">Please enter your name, a valid email and your delivery address.</div>`;
+ e.target.disabled=true;pay(e.target,d)};
+async function pay(b,d){
+ const note=t=>d.innerHTML=`<div class="note">${t}</div>`;
+ if(!LIVE){note("Redirecting to secure checkout…");await new Promise(r=>setTimeout(r,1500));note("✅ Payment received (demo only, no real charge). Status: <b>Paid</b>.");b.disabled=false;return}
+ try{
+  const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:cname,email:email.trim(),address:addr,zone,payment_type:pm=="cod"?"cod":deposit?"deposit":"full",items:cart.map(x=>({id:x.p.id,mat:x.m,color:x.c,orient:x.o,qty:x.q}))})});
+  const j=await r.json();if(!r.ok)throw new Error(j.error||"Could not start payment");
+  note("Redirecting to secure checkout…");location.href=j.url;
+ }catch(err){note(err.message);b.disabled=false}
+}
+(async()=>{
+ const id=new URLSearchParams(location.search).get("paid");if(!id||!LIVE)return;
+ const ban=document.createElement("div");ban.className="note";ban.style.cssText="max-width:1060px;margin:10px auto";ban.textContent="Confirming your payment…";document.querySelector("header").after(ban);
+ for(let i=0;i<20;i++){
+  const s=await (await fetch("/api/orders/"+id)).json();
+  if(s.status=="Paid"){ban.innerHTML=`✅ Payment received. Order #${id} is confirmed and we will contact you to schedule delivery.`;history.replaceState(null,"","/");return}
+  if(s.status=="Failed")break;
+  await new Promise(r=>setTimeout(r,2000));
+ }
+ ban.textContent="We have not received confirmation yet. If you were charged, your order will update shortly.";
+})();
+$("#cartBtn").onclick=()=>$("#drawer").classList.add("on");
+$("#closeCart").onclick=()=>$("#drawer").classList.remove("on");
+const initialCategory=location.hash.replace("#category-","");
+if(CATEGORY_NAMES[initialCategory]){activeCategory=initialCategory;$("#catalogTitle").textContent=CATEGORY_NAMES[activeCategory]}
+renderDeals();renderFilters();renderProducts();cartUI();
+// Local keyword-based answers keep customer messages in the browser.
+(()=>{
+ const WHATSAPP_LINK="https://wa.me/message/E2RAI5KCI4GCP1";
+ const M=$("#chatM"),box=$("#chat");
+ try{localStorage.removeItem("sofaChat")}catch(error){console.warn("Could not clear obsolete chat data",error)}
+ const add=(text,kind)=>{
+  const message=document.createElement("div");message.className="b "+kind;message.textContent=text;
+  M.appendChild(message);M.scrollTop=M.scrollHeight;
+ };
+ const phoneProducts=CATEGORY_PRODUCTS.filter(p=>p.category=="phones");
+ const productInfo=text=>{
+  const phone=phoneProducts.find(p=>{
+   const name=p.name.toLowerCase();
+   const alias=name.replace("apple ","").replace("samsung ","");
+   const number=name.match(/\d+/);
+   const modelCode=p.brand=="Samsung"&&number?"s"+number[0]:"";
+   return text.includes(name)||text.includes(alias)||(modelCode&&text.includes(modelCode));
+  });
+  if(phone)return `${phone.name} is listed at ${usd(phone.price)}. ${phone.description} Storage: ${phone.storage}; listed warranty: ${phone.warrantyMonths}.`;
+  const sofaProduct=P.find(p=>text.includes(p.n.toLowerCase())||text.includes(p.n.split(" ")[0].toLowerCase()));
+  if(sofaProduct)return `${sofaProduct.n} is ${usd(sofaProduct.p)}. ${sofaProduct.b} Available materials: ${sofaProduct.m.join(", ")}.`;
+  return "";
+ };
+ const has=(text,words)=>words.some(word=>text.includes(word));
+ const answer=message=>{
+  const text=message.toLowerCase().trim();
+  const exact=productInfo(text);if(exact)return exact;
+  if(/^(hi|hey|hello|good morning|good afternoon|good evening)\b/.test(text))return "Hello! I can help with furniture, Samsung and iPhone listings, prices, delivery, warranty and checkout. What would you like to know?";
+  if(has(text,["deliver","shipping","ship to","delivery fee","delivery cost","where do you deliver","delivery area"]))
+   return `We deliver across the US. Current delivery zones and estimates: ${ZONES.map(([name,price,time])=>`${name}: ${usd(price)} (${time})`).join("; ")}.`;
+  if(has(text,["warranty","guarantee"]))
+   return "The phone listings currently show a 12-month warranty. Warranty terms for other products depend on the listing and should be confirmed before purchase.";
+  if(has(text,["pay","payment","checkout","card","deposit","order"]))
+   return "The current secure checkout is for furniture orders and accepts card payment or pay on delivery (with a $25 commitment fee). Phone listings are browse-only for now.";
+  if(has(text,["iphone","apple","samsung","galaxy","phone","mobile"]))
+   return `Our phone listings include Samsung Galaxy and Apple iPhone models. Prices: ${phoneProducts.map(p=>`${p.name} ${usd(p.price)}`).join("; ")}. Ask about a model for its description and storage details.`;
+  if(has(text,["price","cost","how much","prices"]))
+   return `Phone prices range from ${usd(Math.min(...phoneProducts.map(p=>p.price)))} to ${usd(Math.max(...phoneProducts.map(p=>p.price)))}. Furniture prices range from ${usd(Math.min(...P.map(p=>p.p)))} to ${usd(Math.max(...P.map(p=>p.p)))}. Ask for a model's name to get its details.`;
+  if(has(text,["fabric","leather","velvet","material","color","colour"]))
+   return "Furniture material options vary by model and include fabric, velvet and leather. Open a sofa listing to see its available materials, colors and options.";
+  if(has(text,["sofa","couch","furniture","chair","dining","bedroom","sectional","recliner"]))
+   return `Our furniture catalog includes sofas from ${usd(Math.min(...P.map(p=>p.p)))} to ${usd(Math.max(...P.map(p=>p.p)))}. Options include 2- and 3-seaters, L-shapes, sectionals and recliners. Ask about a specific model, material or size.`;
+  if(has(text,["whatsapp","owner","human","person","someone","contact"]))
+   return WHATSAPP_LINK?"You can reach the store using the WhatsApp button below.":"The WhatsApp button will be available once the store link is added. I can answer product and store questions here in the meantime.";
+  if(has(text,["return","refund","exchange","cancel"]))
+   return "I don't have a confirmed returns or cancellation policy to share. Please check the store's policy before placing an order.";
+  return "I can help with Samsung and iPhone models, furniture, prices, materials, US delivery, warranty and checkout. Try asking about one of those.";
+ };
+ const wa=$("#whatsappBtn");
+ if(WHATSAPP_LINK){
+  wa.href=WHATSAPP_LINK;wa.target="_blank";wa.rel="noopener noreferrer";wa.textContent="Chat on WhatsApp";wa.setAttribute("aria-disabled","false");
+ }else wa.onclick=e=>e.preventDefault();
+ const send=()=>{
+  const input=$("#cin"),text=input.value.trim();if(!text)return;
+  input.value="";add(text,"me");add(answer(text),"op");
+ };
+ $("#chatFab").onclick=()=>{box.hidden=false;$("#cin").focus()};
+ $("#chatX").onclick=()=>{box.hidden=true};
+ $("#csend").onclick=send;
+ $("#cin").onkeydown=e=>{if(e.key=="Enter")send()};
+ add("Hi! I'm the Savanna Market assistant. Ask me about phones, furniture, prices, delivery or checkout.","op");
+})();
+</script>
+</body>
+</html>
