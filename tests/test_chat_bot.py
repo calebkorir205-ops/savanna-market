@@ -66,6 +66,144 @@ class ChatBotTests(unittest.TestCase):
         ):
             self.assertIn(listing, page)
 
+    def test_cabinet_catalog_is_listed_and_images_are_served(self):
+        with store.app.test_client() as client:
+            page_response = client.get("/")
+
+        page = page_response.get_data(as_text=True)
+        page_response.close()
+        for cabinet_id, price in (
+            ("cabinet-tall-dark", 520),
+            ("cabinet-light-display", 680),
+            ("cabinet-mahogany", 790),
+            ("cabinet-dark-side", 450),
+            ("cabinet-sage-kitchen", 980),
+            ("cabinet-modern-white", 760),
+            ("cabinet-walnut-kitchen", 620),
+            ("cabinet-burgundy-kitchen", 890),
+        ):
+            self.assertIn(f'id:"{cabinet_id}"', page)
+            self.assertIn(f'price:{price}', page)
+
+        for filename in ("cabinet1.webp", "cabinet2.webp", "cabinet3.webp", "cabinet4.webp",
+                         "cabinet5.jfif", "cabinet6.jfif", "cabinet7.jfif", "cabinet8.jfif"):
+            with store.app.test_client() as client:
+                image_response = client.get(f"/images/cabinets/{filename}")
+            self.assertEqual(image_response.status_code, 200)
+            image_response.close()
+
+    def test_microwave_catalog_is_listed_and_images_are_served(self):
+        filenames = (
+            "Oraimo Infigrill Inverter 23L.webp",
+            "MIka Microwave Oven 20L.webp",
+            "LG MS2042DB Microwave Oven.webp",
+            "hisense microwave.webp",
+            "20L Manual Microwave.webp",
+            "Ramtons 25L Microwave.webp",
+            "Ramtons 20l RM.webp",
+            "oraimo microwave.webp",
+            "oraimo infiwave Nova 3-in-1 microwave.webp",
+            "samsung solo microwave.webp",
+            "Samsung MS23K3515AS Solo Microwave Oven.webp",
+            "VON VAMS-20DGM Microwave Oven.webp",
+        )
+        with store.app.test_client() as client:
+            page_response = client.get("/")
+            for filename in filenames:
+                image_response = client.get("/images/microwave/" + filename)
+                self.assertEqual(image_response.status_code, 200)
+                image_response.close()
+
+        page = page_response.get_data(as_text=True)
+        page_response.close()
+        for listing_id in (
+            "microwave-oraimo-infigrill", "microwave-mika-20l", "microwave-lg-ms2042db",
+            "microwave-hisense", "microwave-20l-manual", "microwave-ramtons-25l",
+            "microwave-ramtons-20l", "microwave-oraimo", "microwave-oraimo-nova",
+            "microwave-samsung-solo", "microwave-samsung-ms23k3515as", "microwave-von-vams20dgm",
+        ):
+            self.assertIn(f'id:"{listing_id}"', page)
+
+    def test_washing_machine_catalog_is_listed_and_images_are_served(self):
+        filenames = (
+            "TCL 10kg Wi-Fi Washer Dryer Inverter.webp",
+            "Synix 10kg Twin tub Top load washing machine.webp",
+            "samsung 8kg front load washing machine.webp",
+            "Midea 10kg Semi-Automatic Twin Tub Washing machine.webp",
+            "LG 15-8kg wash + dry.webp",
+            "LG 12KG F4V9BWP2EE AI.webp",
+            "LG 12-8kg Ai DD dry washer.webp",
+            "hisense front load washing machine.webp",
+            "Globalstar washing machine strong Laundry Appliance.webp",
+            "Globalstar -8kg Front loader wash and spin washing machine.webp",
+        )
+        with store.app.test_client() as client:
+            page_response = client.get("/")
+            for filename in filenames:
+                image_response = client.get("/images/washing machine/" + filename)
+                self.assertEqual(image_response.status_code, 200)
+                image_response.close()
+
+        page = page_response.get_data(as_text=True)
+        page_response.close()
+        for listing_id in (
+            "washer-tcl-10kg", "washer-synix-10kg-twin", "washer-samsung-8kg",
+            "washer-midea-10kg-twin", "washer-lg-15-8kg", "washer-lg-12kg-ai",
+            "washer-lg-12-8kg-ai-dd", "washer-hisense-front", "washer-globalstar-heavy",
+            "washer-globalstar-8kg",
+        ):
+            self.assertIn(f'id:"{listing_id}"', page)
+
+    def test_blender_catalog_is_listed_and_images_are_served(self):
+        filenames = (
+            "Nunix 500w 2-in-1 Blender.webp",
+            "Vitron 1.5L Blender 350w.webp",
+            "Eurochef 2-in-1 blender and grinder.webp",
+            "Oraimo smartBlender 1.5l.webp",
+            "Ailyons 2-in-1 Blender & Grinder.webp",
+        )
+        with store.app.test_client() as client:
+            page_response = client.get("/")
+            for filename in filenames:
+                image_response = client.get("/images/blender/" + filename)
+                self.assertEqual(image_response.status_code, 200)
+                image_response.close()
+
+        page = page_response.get_data(as_text=True)
+        page_response.close()
+        for listing_id in (
+            "blender-nunix-500w", "blender-vitron-350w", "blender-eurochef",
+            "blender-oraimo-smart", "blender-ailyons",
+        ):
+            self.assertIn(f'id:"{listing_id}"', page)
+
+    def test_folder_phone_catalog_is_listed_and_images_are_served(self):
+        filenames = (
+            "google pixel 10 pro.webp",
+            "google pixel 7.webp",
+            "google pixel 9 pro xl.webp",
+            "googlle pixel 11 pro.webp",
+            "samsung galaxy z fold 5.webp",
+            "samsung galaxy z fold 7 ultra.webp",
+            "samsung galaxy z fold 8 ultra.webp",
+            "samsung galaxy z trifold.webp",
+        )
+        with store.app.test_client() as client:
+            page_response = client.get("/")
+            for filename in filenames:
+                image_response = client.get("/images/phones/" + filename)
+                self.assertEqual(image_response.status_code, 200)
+                image_response.close()
+
+        page = page_response.get_data(as_text=True)
+        page_response.close()
+        for listing_id in (
+            "phone-pixel-10-pro", "phone-pixel-7", "phone-pixel-9-pro-xl",
+            "phone-pixel-11-pro", "phone-galaxy-z-fold5", "phone-galaxy-z-fold7-ultra",
+            "phone-galaxy-z-fold8-ultra", "phone-galaxy-z-trifold",
+        ):
+            self.assertIn(f'id:"{listing_id}"', page)
+
     def test_catalog_items_are_excluded_from_sofa_checkout(self):
         with store.app.test_client() as client:
             response = client.get("/")
