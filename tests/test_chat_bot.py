@@ -43,6 +43,22 @@ class ChatBotTests(unittest.TestCase):
         self.assertEqual(response.mimetype, "image/jpeg")
         response.close()
 
+    def test_iphones_with_missing_assets_are_not_listed(self):
+        with store.app.test_client() as client:
+            response = client.get("/")
+
+        page = response.get_data(as_text=True)
+        response.close()
+        self.assertNotIn('id:"iphone-16"', page)
+
+    def test_available_iphone_assets_are_served(self):
+        for filename in ("i 13.webp", "i 15.webp", "1 17.webp", "i 18.webp"):
+            with store.app.test_client() as client:
+                response = client.get("/images/iphones/" + filename)
+
+            self.assertEqual(response.status_code, 200)
+            response.close()
+
     def test_bedroom_set_price_is_listed(self):
         with store.app.test_client() as client:
             response = client.get("/")
