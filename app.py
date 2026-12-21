@@ -10,7 +10,8 @@ from flask import Flask, abort, jsonify, redirect, request, send_from_directory
 load_dotenv()
 E = os.environ
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
-app = Flask(__name__, static_folder=os.path.join(PROJECT_ROOT, "static"), static_url_path="/static")
+PUBLIC_ROOT = os.path.join(PROJECT_ROOT, "public")
+app = Flask(__name__, static_folder=os.path.join(PUBLIC_ROOT, "static"), static_url_path="/static")
 PS = "https://api.paystack.co"
 COMMIT_FEE = 25  # USD commitment fee for pay-on-delivery orders
 
@@ -65,12 +66,12 @@ def price_order(items, zone):
 
 @app.get("/")
 def home():
-    return send_from_directory(os.path.join(PROJECT_ROOT, "static"), "index.html")
+    return send_from_directory(os.path.join(PUBLIC_ROOT, "static"), "index.html")
 
 
 @app.get("/images/<path:filename>")
 def catalog_images(filename):
-    return send_from_directory(os.path.join(PROJECT_ROOT, "images"), filename)
+    return send_from_directory(os.path.join(PUBLIC_ROOT, "images"), filename)
 
 
 @app.get("/paid/<int:oid>")
